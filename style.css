@@ -1,0 +1,286 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top right, #1e40af, #0f172a);
+    min-height: 100vh;
+    padding: 50px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    width: 100%;
+}
+
+.form-card {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 25px 70px -10px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+header h1 {
+    color: #0f172a;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.form-card h2 {
+    color: #1e40af;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 40px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #334155;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    background: #f8fafc;
+}
+
+input:focus, select:focus, textarea:focus {
+    background: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+    resize: none;
+}
+
+input[type="file"] {
+    padding: 11px;
+    cursor: pointer;
+    background: #fff;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+}
+
+.checkbox input {
+    width: 20px;
+    height: 20px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.checkbox label {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.buttons button {
+    border: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.buttons button[type="reset"] {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.buttons button[type="submit"] {
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+}
+
+.buttons button[type="reset"]:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.buttons button[type="submit"]:hover {
+    background: #1d4ed8;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-card {
+    background: #fff;
+    width: 500px;
+    max-width: 90%;
+    padding: 40px;
+    border-radius: 6px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,.2);
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all .25s ease;
+}
+
+.modal-card.popup-animate {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-icon-circle {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-icon-circle.error-circle {
+    border: 4px solid #f27474;
+}
+
+.modal-icon-circle.success-circle {
+    border: 4px solid #a5dc86;
+}
+
+.modal-icon-x,
+.modal-icon-check {
+    font-size: 55px;
+    font-weight: 300;
+}
+
+.modal-icon-x {
+    color: #f27474;
+}
+
+.modal-icon-check {
+    color: #a5dc86;
+}
+
+.modal-title {
+    color: #595959;
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.modal-text {
+    color: #777;
+    font-size: 20px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+.modal-btn {
+    background-color: #3085d6;
+    color: white;
+    border: none;
+    padding: 10px 32px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 3px;
+    cursor: pointer;
+    min-width: 100px;
+}
+
+.modal-btn:hover {
+    background-color: #2b76bc;
+}
+
+@media(max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+    .form-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    .row {
+        grid-template-columns: 1fr;
+    }
+    .buttons {
+        flex-direction: column-reverse;
+    }
+    .buttons button {
+        width: 100%;
+    }
+    header h1 {
+        font-size: 24px;
+    }
+}

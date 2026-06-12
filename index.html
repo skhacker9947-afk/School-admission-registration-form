@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Admission Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <div class="form-card">
+        <header>
+            <h1>School Admission Registration Form</h1>
+            <p>Student Enrollment Application</p>
+        </header>
+
+        <form id="admissionForm" novalidate>
+            
+            <h2>Student Information</h2>
+            <div class="row">
+                <div class="input-group">
+                    <label for="studentName">Student Name *</label>
+                    <input type="text" id="studentName" placeholder="Enter Full Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" required>
+                        <option value="" disabled selected hidden>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="bloodGroup">Blood Group *</label>
+                    <select id="bloodGroup" required>
+                        <option value="" disabled selected hidden>Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="studentPhoto">Student Photo *</label>
+                <input type="file" id="studentPhoto" accept="image/*" required>
+            </div>
+
+            <h2>Parent Information</h2>
+            <div class="row">
+                <div class="input-group">
+                    <label for="fatherName">Father's Name *</label>
+                    <input type="text" id="fatherName" placeholder="Father's Full Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="motherName">Mother's Name *</label>
+                    <input type="text" id="motherName" placeholder="Mother's Full Name" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" id="mobile" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="example@email.com" required>
+                </div>
+            </div>
+
+            <h2>Academic Information</h2>
+            <div class="row">
+                <div class="input-group">
+                    <label for="class">Class Applying For *</label>
+                    <select id="class" required>
+                        <option value="" disabled selected hidden>Select Class</option>
+                        <option value="1st">1st Standard</option>
+                        <option value="2nd">2nd Standard</option>
+                        <option value="3rd">3rd Standard</option>
+                        <option value="4th">4th Standard</option>
+                        <option value="5th">5th Standard</option>
+                        <option value="6th">6th Standard</option>
+                        <option value="7th">7th Standard</option>
+                        <option value="8th">8th Standard</option>
+                        <option value="9th">9th Standard</option>
+                        <option value="10th">10th Standard</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="previousSchool">Previous School *</label>
+                    <input type="text" id="previousSchool" placeholder="School Name" required>
+                </div>
+            </div>
+
+            <h2>Address Information</h2>
+            <div class="input-group">
+                <label for="address">Address *</label>
+                <textarea id="address" placeholder="Enter Full Address" rows="3" required></textarea>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" placeholder="City Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="pincode">Pincode *</label>
+                    <input type="text" id="pincode" placeholder="XXXXXX" required>
+                </div>
+            </div>
+
+            <div class="checkbox">
+                <input type="checkbox" id="declaration" required>
+                <label for="declaration">I hereby declare that the above information is true and correct.</label>
+            </div>
+
+            <div class="buttons">
+                <button type="reset">Reset Form</button>
+                <button type="submit">Submit Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="errorModal">
+    <div class="modal-card">
+        <div class="modal-icon-circle error-circle">
+            <span class="modal-icon-x">✕</span>
+        </div>
+        <h3 class="modal-title">Oops. Validation failed.</h3>
+        <p class="modal-text">Please fill out all required details properly.</p>
+        <button class="modal-btn" id="closeErrorModalBtn">OK</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="successModal">
+    <div class="modal-card">
+        <div class="modal-icon-circle success-circle">
+            <span class="modal-icon-check">✓</span>
+        </div>
+        <h3 class="modal-title">Thank you! Form Sent.</h3>
+        <p class="modal-text">Your application has been registered successfully.</p>
+        <button class="modal-btn" id="closeSuccessModalBtn">OK</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
