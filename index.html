@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>School Admission Registration Form</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -41,48 +41,46 @@
                         <option value="Female">Female</option>
                     </select>
                 </div>
-               <div class="input-group">
-    <!-- 👈 Label se asterisk (*) hata diya -->
-    <label for="bloodGroup">Blood Group</label>
-    
-    <!-- 👈 Select tag se required hata diya hai -->
-    <select id="bloodGroup">
-        <option value="" disabled selected hidden>Select Blood Group</option>
-        <option value="A+">A+</option>
-        <option value="A-">A-</option>
-        <option value="B+">B+</option>
-        <option value="B-">B-</option>
-        <option value="O+">O+</option>
-        <option value="O-">O-</option>
-        <option value="AB+">AB+</option>
-        <option value="AB-">AB-</option>
-    </select>
-</div>
+                <div class="input-group">
+                    <label for="bloodGroup">Blood Group</label>
+                    <select id="bloodGroup">
+                        <option value="" disabled selected hidden>Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+            </div>
 
-            <div class="input-group">
-    <!-- 👈 Label se asterisk (*) hata diya hai -->
-    <label for="studentPhoto">Student Photo</label>
-    
-    <!-- 👈 Tag ke andar se required hata diya hai taaki photo optional ho jaye -->
-    <input type="file" id="studentPhoto" accept="image/*">
-</div>
+            <div class="row">
+                <div class="input-group">
+                    <label for="studentPhoto">Student Photo</label>
+                    <input type="file" id="studentPhoto" accept="image/*">
+                </div>
+                <div class="input-group empty-space"></div>
+            </div>
 
-<h2>Parent Information</h2>
-<div class="row">
-    <div class="input-group">
-        <label for="fatherName">Father's Name *</label>
-        <input type="text" id="fatherName" placeholder="Father's Full Name" required>
-    </div>
-    <div class="input-group">
-        <label for="motherName">Mother's Name *</label>
-        <input type="text" id="motherName" placeholder="Mother's Full Name" required>
-    </div>
-</div>
+            <h2>Parent Information</h2>
+            <div class="row">
+                <div class="input-group">
+                    <label for="fatherName">Father's Name *</label>
+                    <input type="text" id="fatherName" placeholder="Father's Full Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="motherName">Mother's Name *</label>
+                    <input type="text" id="motherName" placeholder="Mother's Full Name" required>
+                </div>
+            </div>
 
             <div class="row">
                 <div class="input-group">
                     <label for="mobile">Mobile Number *</label>
-                    <input type="tel" id="mobile" placeholder="+91 XXXXX XXXXX" required>
+                    <input type="tel" id="mobile" placeholder="+91 XXXXX XXXXX" maxlength="10" required>
                 </div>
                 <div class="input-group">
                     <label for="email">Email Address *</label>
@@ -115,7 +113,7 @@
             </div>
 
             <h2>Address Information</h2>
-            <div class="input-group">
+            <div class="input-group full-width">
                 <label for="address">Address *</label>
                 <textarea id="address" placeholder="Enter Full Address" rows="3" required></textarea>
             </div>
@@ -137,20 +135,22 @@
             </div>
 
             <div class="buttons">
-                <button type="reset">Reset Form</button>
-                <button type="submit">Submit Application</button>
+                <button type="reset" class="btn-reset">Reset Form</button>
+                <button type="submit" class="btn-submit">Submit Application</button>
             </div>
         </form>
     </div>
 </div>
 
+<!-- 🛠️ UPDATE: Error Modal Content Fix -->
 <div class="modal-overlay" id="errorModal">
     <div class="modal-card">
         <div class="modal-icon-circle error-circle">
             <span class="modal-icon-x">✕</span>
         </div>
         <h3 class="modal-title">Oops. Validation failed.</h3>
-        <p class="modal-text">Please fill out all required details properly.</p>
+        <!-- Is Paragraph tag par id="errorMessage" ka hona zaroori hai -->
+        <p class="modal-text" id="errorMessage">Please fill out all required details properly.</p>
         <button class="modal-btn" id="closeErrorModalBtn">OK</button>
     </div>
 </div>
